@@ -1,0 +1,532 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Vizzi-Go API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: merchants
+    description: Merchant profile operations
+  - name: promotions
+    description: Promotion operations
+  - name: admin
+    description: Admin operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /merchants:
+    get:
+      operationId: listMerchants
+      tags: [merchants]
+      summary: List all merchants
+      responses:
+        "200":
+          description: List of merchants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Merchant"
+    post:
+      operationId: createMerchant
+      tags: [merchants]
+      summary: Create merchant profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMerchantBody"
+      responses:
+        "201":
+          description: Merchant created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Merchant"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /merchants/{id}:
+    get:
+      operationId: getMerchant
+      tags: [merchants]
+      summary: Get merchant by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Merchant found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Merchant"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateMerchant
+      tags: [merchants]
+      summary: Update merchant profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMerchantBody"
+      responses:
+        "200":
+          description: Merchant updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Merchant"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /merchants/me:
+    get:
+      operationId: getMyMerchant
+      tags: [merchants]
+      summary: Get current user's merchant profile
+      responses:
+        "200":
+          description: Current merchant profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Merchant"
+        "404":
+          description: No merchant profile found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /promotions:
+    get:
+      operationId: listPromotions
+      tags: [promotions]
+      summary: List active promotions
+      parameters:
+        - name: merchant_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: is_active
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of promotions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Promotion"
+    post:
+      operationId: createPromotion
+      tags: [promotions]
+      summary: Create a promotion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePromotionBody"
+      responses:
+        "201":
+          description: Promotion created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Promotion"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /promotions/{id}:
+    get:
+      operationId: getPromotion
+      tags: [promotions]
+      summary: Get promotion by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Promotion found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Promotion"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updatePromotion
+      tags: [promotions]
+      summary: Update a promotion
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePromotionBody"
+      responses:
+        "200":
+          description: Promotion updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Promotion"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deletePromotion
+      tags: [promotions]
+      summary: Delete a promotion
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/merchants:
+    get:
+      operationId: adminListMerchants
+      tags: [admin]
+      summary: Admin - list all merchants
+      responses:
+        "200":
+          description: All merchants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Merchant"
+
+  /admin/promotions:
+    get:
+      operationId: adminListPromotions
+      tags: [admin]
+      summary: Admin - list all promotions
+      responses:
+        "200":
+          description: All promotions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Promotion"
+
+  /admin/merchants/{id}:
+    delete:
+      operationId: adminDeleteMerchant
+      tags: [admin]
+      summary: Admin - delete a merchant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /admin/promotions/{id}:
+    delete:
+      operationId: adminDeletePromotion
+      tags: [admin]
+      summary: Admin - delete a promotion
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+    patch:
+      operationId: adminUpdatePromotion
+      tags: [admin]
+      summary: Admin - update a promotion
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePromotionBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Promotion"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Merchant:
+      type: object
+      properties:
+        id:
+          type: string
+        user_id:
+          type: string
+        business_name:
+          type: string
+        contact_name:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        instagram:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        neighborhood:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+        created_at:
+          type: string
+      required:
+        - id
+        - user_id
+        - business_name
+        - created_at
+
+    CreateMerchantBody:
+      type: object
+      properties:
+        business_name:
+          type: string
+        contact_name:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        instagram:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        neighborhood:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+      required:
+        - business_name
+
+    UpdateMerchantBody:
+      type: object
+      properties:
+        business_name:
+          type: string
+        contact_name:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        instagram:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        neighborhood:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+
+    Promotion:
+      type: object
+      properties:
+        id:
+          type: string
+        merchant_id:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        old_price:
+          type: ["number", "null"]
+        new_price:
+          type: ["number", "null"]
+        coupon_code:
+          type: ["string", "null"]
+        expires_at:
+          type: ["string", "null"]
+        image_url:
+          type: ["string", "null"]
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+        merchant:
+          $ref: "#/components/schemas/Merchant"
+      required:
+        - id
+        - merchant_id
+        - title
+        - is_active
+        - created_at
+
+    CreatePromotionBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        old_price:
+          type: ["number", "null"]
+        new_price:
+          type: ["number", "null"]
+        coupon_code:
+          type: ["string", "null"]
+        expires_at:
+          type: ["string", "null"]
+        image_url:
+          type: ["string", "null"]
+        is_active:
+          type: boolean
+      required:
+        - title
+
+    UpdatePromotionBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        old_price:
+          type: ["number", "null"]
+        new_price:
+          type: ["number", "null"]
+        coupon_code:
+          type: ["string", "null"]
+        expires_at:
+          type: ["string", "null"]
+        image_url:
+          type: ["string", "null"]
+        is_active:
+          type: boolean

@@ -1,0 +1,114 @@
+Create a complete production-ready mobile-first WEB APP called Vizzi-Go.
+
+IMPORTANT:
+This must be a WEBSITE / WEB APP, not an Expo mobile app.
+Do NOT build with Expo.
+Do NOT create an app that depends on Expo Go.
+It must run directly in the browser and be publishable as a normal public web app URL.
+
+Goal:
+A local promotions marketplace where nearby users can discover promotions on a map, and merchants can sign up, create a profile, and publish promotions.
+
+TECH STACK:
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- Supabase for database and authentication
+- Browser-based web app
+- Mobile-first responsive UI
+- PWA-ready
+- Production-ready
+
+ENV VARIABLES:
+Use these environment variables:
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY
+
+APP NAME:
+Vizzi-Go
+
+LANGUAGE:
+All interface text must be in Brazilian Portuguese.
+
+AUTH:
+- Real Supabase Auth only
+- Signup with email and password
+- Email confirmation required
+- After signup show:
+  "Enviamos um e-mail de confirmação. Confirme seu e-mail antes de entrar."
+- Block access if email is not confirmed
+- Show:
+  "Seu e-mail ainda não foi confirmado."
+- Login
+- Logout
+- Session persistence
+- No hardcoded localhost redirects
+- Use browser-compatible auth redirect flow
+
+MERCHANT PROFILE:
+Fields:
+- business_name
+- contact_name
+- phone
+- email
+- instagram
+- category
+- neighborhood
+- address
+- latitude
+- longitude
+- notes
+- created_at
+
+PROMOTIONS:
+Fields:
+- id
+- merchant_id
+- title
+- description
+- old_price
+- new_price
+- coupon_code
+- expires_at
+- image_url
+- is_active
+- created_at
+
+FEATURES:
+- Public home page
+- Map with promotions
+- Merchant dashboard
+- Promotions management
+- Admin panel
+- Protected routes
+- All text in Portuguese
+- Browser-ready publishable web app
+
+ROUTES:
+/
+ /entrar
+ /cadastro
+ /mapa
+ /dashboard
+ /promocoes
+ /admin
+
+SECURITY:
+- Proper Supabase RLS
+- Merchants manage only their own data
+- Admin manages everything
+- Public reads active promotions
+
+IMPORTANT:
+Do not generate an Expo app.
+Do not generate a native mobile build.
+Do not generate QR-code-only testing flow.
+The final result must open directly in the browser using a public Replit URL.
+
+FINAL:
+After building, provide:
+- tables created
+- routes created
+- Supabase config needed
+- publish steps
